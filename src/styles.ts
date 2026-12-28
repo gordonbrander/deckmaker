@@ -12,7 +12,7 @@ export function adoptStyles(
 
 /** Default styles. Layered, so any unlayered author CSS wins. */
 export const styles = css`
-  @layer slides {
+  @layer deck {
     @page {
       size: 1920px 1080px;
       margin: 0;
