@@ -1,7 +1,8 @@
 import { createContext, provide } from "@lit/context";
-import { LitElement, css, html } from "lit";
+import { LitElement, css, html, nothing } from "lit";
 import { property } from "lit/decorators.js";
 import { formatRoute, navigateByKey, parseRoute } from "./route.ts";
+import "./dk-laser.ts";
 import type { DkPage } from "./dk-page.ts";
 
 const INTERACTIVE =
@@ -20,6 +21,7 @@ export const deckContext = createContext<DeckState>(Symbol("dk-deck"));
  * The URL hash is the only navigation state.
  *
  * Press "o" for an overview: every page in a row that scrolls sideways.
+ * Press "l" to turn the pointer into a laser pointer.
  */
 export class DkDeck extends LitElement {
   static styles = css`
@@ -33,6 +35,11 @@ export class DkDeck extends LitElement {
       :host {
         position: fixed;
         inset: 0;
+      }
+
+      /* Links keep their hand cursor, and still work. */
+      :host([laser]) {
+        cursor: none;
       }
 
       :host(:not([overview])) ::slotted(dk-page:not([page-active])) {
@@ -76,6 +83,9 @@ export class DkDeck extends LitElement {
   @property({ type: Boolean, reflect: true })
   accessor overview = false;
 
+  @property({ type: Boolean, reflect: true })
+  accessor laser = false;
+
   @provide({ context: deckContext })
   accessor #state: DeckState = { active: 0, count: 0 };
 
@@ -100,7 +110,10 @@ export class DkDeck extends LitElement {
   }
 
   render() {
-    return html`<slot @slotchange=${this.#sync}></slot>`;
+    return html`
+      <slot @slotchange=${this.#sync}></slot>
+      ${this.laser ? html`<dk-laser></dk-laser>` : nothing}
+    `;
   }
 
   get pages(): DkPage[] {
@@ -151,6 +164,12 @@ export class DkDeck extends LitElement {
     if (event.key === "o" || (event.key === "Enter" && this.overview)) {
       event.preventDefault();
       this.overview = !this.overview;
+      return;
+    }
+
+    if (event.key === "l") {
+      event.preventDefault();
+      this.laser = !this.laser;
       return;
     }
 

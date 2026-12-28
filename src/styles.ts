@@ -1,14 +1,14 @@
 import { css, type CSSResult } from "lit";
 
 /** Adopt a stylesheet into a document or shadow root, once. */
-export function adoptStyles(
+export const adoptStyles = (
   styles: CSSResult | CSSStyleSheet,
   host: DocumentOrShadowRoot = document,
-): void {
+): void => {
   const sheet = styles instanceof CSSStyleSheet ? styles : styles.styleSheet!;
   if (host.adoptedStyleSheets.includes(sheet)) return;
   host.adoptedStyleSheets = [...host.adoptedStyleSheets, sheet];
-}
+};
 
 /**
  * Every design token, plus styles for the plain HTML inside slides and utility
@@ -47,6 +47,8 @@ export const styles = css`
       --muted-foreground: hsl(from currentColor h s l / 0.7);
       --border: hsl(from currentColor h s l / 0.2);
       --letterbox: hsl(0 0% 8%);
+      --laser: var(--primary);
+      --selection: hsl(from var(--primary) h s l / 0.4);
 
       --font-sans: system-ui, sans-serif;
       --font-serif: ui-serif, Georgia, serif;
@@ -77,6 +79,10 @@ export const styles = css`
       --list-indent: calc(var(--unit) * 12);
 
       /* Elements */
+
+      ::selection {
+        background: var(--selection);
+      }
 
       h1 {
         margin: 0;

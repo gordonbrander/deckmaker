@@ -1,4 +1,5 @@
 export { DkDeck, deckContext, type DeckState } from "./dk-deck.ts";
+export { DkLaser } from "./dk-laser.ts";
 export { DkNav } from "./dk-nav.ts";
 export { DkPage, pageContext, type PageState } from "./dk-page.ts";
 export { DkPageN } from "./dk-page-n.ts";
