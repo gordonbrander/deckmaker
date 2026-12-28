@@ -34,7 +34,7 @@ export class SlidePage extends LitElement {
       width: var(--_width);
       height: var(--_height);
       overflow: hidden;
-      background: var(--background-color, Canvas);
+      background: var(--background, Canvas);
       transform: translate(-50%, -50%) scale(var(--_scale, 1));
     }
 

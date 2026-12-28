@@ -44,7 +44,7 @@ export class SlideDeck extends LitElement {
         gap: var(--gap, 32px);
         padding: var(--gap, 32px);
         overflow-x: auto;
-        background: var(--letterbox-color, black);
+        background: var(--letterbox, black);
       }
 
       /* Pages scale to fit their box, so a small box is a thumbnail. */
@@ -57,7 +57,7 @@ export class SlideDeck extends LitElement {
       }
 
       :host([overview]) ::slotted(dk-page[page-active]) {
-        outline: var(--unit, 4px) solid var(--theme-color, Highlight);
+        outline: var(--unit, 4px) solid var(--primary, Highlight);
         outline-offset: var(--unit, 4px);
       }
     }

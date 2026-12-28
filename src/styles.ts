@@ -27,36 +27,38 @@ export const styles = css`
     dk-deck {
       --unit: 4px;
 
-      --letterbox-color: hsl(0 0% 0%);
-      --background-color: hsl(0 0% 100%);
-      --text-color: hsl(222 30% 12%);
-      --theme-color: hsl(222 80% 48%);
-      --on-theme-color: hsl(0 0% 100%);
-      --surface-color: hsl(222 30% 95%);
+      /* As in shadcn/ui: a bare name is a background, and -foreground is
+         the text that goes on it. */
+      --background: hsl(0 0% 100%);
+      --foreground: hsl(222 30% 12%);
+      --primary: hsl(222 80% 48%);
+      --primary-foreground: hsl(0 0% 100%);
       /* currentColor resolves where these are used, so they follow the
          text color of each slide. */
-      --muted-color: hsl(from currentColor h s l / 0.7);
-      --border-color: hsl(from currentColor h s l / 0.2);
+      --muted: hsl(from currentColor h s l / 0.05);
+      --muted-foreground: hsl(from currentColor h s l / 0.7);
+      --border: hsl(from currentColor h s l / 0.2);
+      --letterbox: hsl(0 0% 0%);
 
-      --sans-serif: system-ui, sans-serif;
-      --serif: ui-serif, Georgia, serif;
-      --font-body: var(--sans-serif);
+      --font-sans: system-ui, sans-serif;
+      --font-serif: ui-serif, Georgia, serif;
+      --font-body: var(--font-sans);
       --font-heading: var(--font-body);
       --font-mono: ui-monospace, monospace;
 
       /* Augmented fourth: 5, 7, 10, 14, 20, 28 units, each step x sqrt(2).
          Heading skips two steps. Line heights are fixed lengths, so set
          them together with the size. */
-      --font-size-x-small: calc(var(--unit) * 5);
-      --line-height-x-small: calc(var(--unit) * 7);
-      --font-size-small: calc(var(--unit) * 7);
-      --line-height-small: calc(var(--unit) * 10);
+      --font-size-xsm: calc(var(--unit) * 5);
+      --line-height-xsm: calc(var(--unit) * 7);
+      --font-size-sm: calc(var(--unit) * 7);
+      --line-height-sm: calc(var(--unit) * 10);
       --font-size-body: calc(var(--unit) * 10);
       --line-height-body: calc(var(--unit) * 14);
       --font-size-heading: calc(var(--unit) * 28);
       --line-height-heading: calc(var(--unit) * 28);
 
-      --heading-weight: 600;
+      --font-weight-heading: 600;
 
       --slide-padding: calc(var(--unit) * 24);
       --slide-bleed: calc(var(--unit) * 6);
@@ -71,9 +73,9 @@ export const styles = css`
     }
 
     dk-page {
-      /* The slide itself is painted with --background-color by dk-page. */
-      background: var(--letterbox-color);
-      color: var(--text-color);
+      /* The slide itself is painted with --background by dk-page. */
+      background: var(--letterbox);
+      color: var(--foreground);
       font: var(--font-size-body) / var(--line-height-body) var(--font-body);
     }
 
@@ -151,16 +153,16 @@ export const styles = css`
 
     dk-sandwich {
       & > [slot="header"] {
-        color: var(--muted-color);
-        font-size: var(--font-size-x-small);
-        line-height: var(--line-height-x-small);
+        color: var(--muted-foreground);
+        font-size: var(--font-size-xsm);
+        line-height: var(--line-height-xsm);
         padding: var(--slide-bleed) var(--slide-bleed) 0;
       }
 
       & > [slot="footer"] {
-        color: var(--muted-color);
-        font-size: var(--font-size-x-small);
-        line-height: var(--line-height-x-small);
+        color: var(--muted-foreground);
+        font-size: var(--font-size-xsm);
+        line-height: var(--line-height-xsm);
         padding: 0 var(--slide-bleed) var(--slide-bleed);
       }
     }
@@ -204,7 +206,7 @@ export const styles = css`
       margin: 0;
       font-family: var(--font-heading);
       font-size: var(--font-size-heading);
-      font-weight: var(--heading-weight);
+      font-weight: var(--font-weight-heading);
       line-height: var(--line-height-heading);
       text-wrap: balance;
     }
@@ -213,7 +215,7 @@ export const styles = css`
       margin: 0;
       font-family: var(--font-heading);
       font-size: var(--font-size-heading);
-      font-weight: var(--heading-weight);
+      font-weight: var(--font-weight-heading);
       line-height: var(--line-height-heading);
       text-wrap: balance;
     }
@@ -222,7 +224,7 @@ export const styles = css`
       margin: 0;
       font-family: var(--font-heading);
       font-size: var(--font-size-body);
-      font-weight: var(--heading-weight);
+      font-weight: var(--font-weight-heading);
       line-height: var(--line-height-body);
       text-wrap: balance;
     }
@@ -231,7 +233,7 @@ export const styles = css`
       margin: 0;
       font-family: var(--font-heading);
       font-size: var(--font-size-body);
-      font-weight: var(--heading-weight);
+      font-weight: var(--font-weight-heading);
       line-height: var(--line-height-body);
       text-wrap: balance;
     }
@@ -274,13 +276,13 @@ export const styles = css`
     }
 
     dk-page small {
-      color: var(--muted-color);
-      font-size: var(--font-size-small);
-      line-height: var(--line-height-small);
+      color: var(--muted-foreground);
+      font-size: var(--font-size-sm);
+      line-height: var(--line-height-sm);
     }
 
     dk-page a {
-      color: var(--theme-color);
+      color: var(--primary);
     }
 
     dk-page code {
@@ -292,11 +294,11 @@ export const styles = css`
     dk-page pre {
       margin: 0;
       padding: calc(var(--unit) * 8);
-      border: 1px solid var(--border-color);
-      background: var(--surface-color);
+      border: 1px solid var(--border);
+      background: var(--muted);
       font-family: var(--font-mono);
-      font-size: var(--font-size-small);
-      line-height: var(--line-height-small);
+      font-size: var(--font-size-sm);
+      line-height: var(--line-height-sm);
     }
 
     /* Utilities. Last, so they win over the element styles. */
@@ -304,7 +306,7 @@ export const styles = css`
     dk-page .heading {
       font-family: var(--font-heading);
       font-size: var(--font-size-heading);
-      font-weight: var(--heading-weight);
+      font-weight: var(--font-weight-heading);
       line-height: var(--line-height-heading);
       text-wrap: balance;
     }
@@ -319,26 +321,26 @@ export const styles = css`
 
     /* Size only, so these combine with .heading and .body. */
     dk-page .sm {
-      font-size: var(--font-size-small);
-      line-height: var(--line-height-small);
+      font-size: var(--font-size-sm);
+      line-height: var(--line-height-sm);
     }
 
     dk-page .xsm {
-      font-size: var(--font-size-x-small);
-      line-height: var(--line-height-x-small);
+      font-size: var(--font-size-xsm);
+      line-height: var(--line-height-xsm);
     }
 
     /* These set the tokens too, so headings inside a container follow. */
-    dk-page .sans-serif {
-      --font-body: var(--sans-serif);
-      --font-heading: var(--sans-serif);
-      font-family: var(--sans-serif);
+    dk-page .sans {
+      --font-body: var(--font-sans);
+      --font-heading: var(--font-sans);
+      font-family: var(--font-sans);
     }
 
     dk-page .serif {
-      --font-body: var(--serif);
-      --font-heading: var(--serif);
-      font-family: var(--serif);
+      --font-body: var(--font-serif);
+      --font-heading: var(--font-serif);
+      font-family: var(--font-serif);
     }
 
     dk-page .center {
