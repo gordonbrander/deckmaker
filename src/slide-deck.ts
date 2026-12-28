@@ -129,6 +129,9 @@ export class SlideDeck extends LitElement {
     const index = pages.findIndex((page) => page.contains(event.target as Node));
     if (index === -1) return;
     location.hash = formatRoute(location.hash, index, pages.map((page) => page.id));
+    // Read the hash now. The hashchange event comes after the overview has
+    // closed, so the old slide could flash.
+    this.#sync();
     this.overview = false;
     // The click may have focused a link, which would block the arrow keys.
     (document.activeElement as HTMLElement | null)?.blur();
