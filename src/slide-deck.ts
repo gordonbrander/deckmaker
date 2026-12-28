@@ -1,5 +1,6 @@
 import { createContext, provide } from "@lit/context";
 import { LitElement, css, html } from "lit";
+import { property } from "lit/decorators.js";
 import { formatRoute, navigateByKey, parseRoute } from "./route.ts";
 import type { SlidePage } from "./slide-page.ts";
 
@@ -17,6 +18,8 @@ export const deckContext = createContext<DeckState>(Symbol("dk-deck"));
 /**
  * Shows one child <dk-page> at a time by marking it `page-active`.
  * The URL hash is the only navigation state.
+ *
+ * Press "o" for an overview: every page in a row that scrolls sideways.
  */
 export class SlideDeck extends LitElement {
   static styles = css`
@@ -30,8 +33,32 @@ export class SlideDeck extends LitElement {
         inset: 0;
       }
 
-      ::slotted(dk-page:not([page-active])) {
+      :host(:not([overview])) ::slotted(dk-page:not([page-active])) {
         display: none;
+      }
+
+      :host([overview]) {
+        display: flex;
+        align-items: center;
+        justify-content: safe center;
+        gap: var(--gap, 32px);
+        padding: var(--gap, 32px);
+        overflow-x: auto;
+        background: var(--letterbox-color, black);
+      }
+
+      /* Pages scale to fit their box, so a small box is a thumbnail. */
+      :host([overview]) ::slotted(dk-page) {
+        flex: none;
+        width: 25vw;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        cursor: pointer;
+      }
+
+      :host([overview]) ::slotted(dk-page[page-active]) {
+        outline: var(--unit, 4px) solid var(--theme-color, Highlight);
+        outline-offset: var(--unit, 4px);
       }
     }
 
@@ -42,6 +69,9 @@ export class SlideDeck extends LitElement {
     }
   `;
 
+  @property({ type: Boolean, reflect: true })
+  accessor overview = false;
+
   @provide({ context: deckContext })
   accessor #state: DeckState = { active: 0, count: 0 };
 
@@ -49,6 +79,8 @@ export class SlideDeck extends LitElement {
     super.connectedCallback();
     window.addEventListener("hashchange", this.#sync);
     window.addEventListener("keydown", this.#onKeydown);
+    // Capture, so a click on a thumbnail never reaches the links inside it.
+    this.addEventListener("click", this.#onClick, true);
     this.#sync();
   }
 
@@ -56,6 +88,11 @@ export class SlideDeck extends LitElement {
     super.disconnectedCallback();
     window.removeEventListener("hashchange", this.#sync);
     window.removeEventListener("keydown", this.#onKeydown);
+    this.removeEventListener("click", this.#onClick, true);
+  }
+
+  updated() {
+    this.#revealActive();
   }
 
   render() {
@@ -75,6 +112,26 @@ export class SlideDeck extends LitElement {
       page.pageActive = i === active;
     });
     this.#state = { active: active + 1, count: pages.length };
+    this.#revealActive();
+  };
+
+  #revealActive() {
+    if (!this.overview) return;
+    const active = this.pages.find((page) => page.pageActive);
+    active?.scrollIntoView({ inline: "center", block: "nearest" });
+  }
+
+  #onClick = (event: MouseEvent) => {
+    if (!this.overview) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const pages = this.pages;
+    const index = pages.findIndex((page) => page.contains(event.target as Node));
+    if (index === -1) return;
+    location.hash = formatRoute(location.hash, index, pages.map((page) => page.id));
+    this.overview = false;
+    // The click may have focused a link, which would block the arrow keys.
+    (document.activeElement as HTMLElement | null)?.blur();
   };
 
   #onKeydown = (event: KeyboardEvent) => {
@@ -83,6 +140,12 @@ export class SlideDeck extends LitElement {
     // composedPath sees through shadow roots; event.target does not.
     const target = event.composedPath()[0];
     if (target instanceof Element && target.closest(INTERACTIVE)) return;
+
+    if (event.key === "o" || (event.key === "Enter" && this.overview)) {
+      event.preventDefault();
+      this.overview = !this.overview;
+      return;
+    }
 
     const ids = this.pages.map((page) => page.id);
     if (ids.length === 0) return;
