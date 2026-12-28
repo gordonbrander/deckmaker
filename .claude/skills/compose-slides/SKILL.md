@@ -46,11 +46,11 @@ A deck is one hand-written HTML file. Each `<dk-page>` is a 1920×1080 slide tha
 | Tag | What it does |
 |---|---|
 | `dk-page` | One slide. Direct children each fill the slide and stack on top of each other, later ones in front. |
-| `dk-pad` | The standard slide margin. Takes **one** child. Nothing is padded without it. |
+| `dk-pad` | The standard slide margin. Takes **one** child. Nothing is padded without it, or without `class="pad"`, which adds the same margin to a layout tag directly: `<dk-stack class="pad">`. Use one or the other, not both, and never put `pad` on `dk-page`: it does nothing on screen and breaks printing. |
 | `dk-stack` | Vertical stack, centered vertically. Top-align with `style="justify-content: start"`. |
 | `dk-columns` | Every child is an equal column. For ⅓ + ⅔, put `style="grid-column: span 2"` on the wide child. |
 | `dk-grid` | 12 columns × 6 rows. Place children with `style="grid-area: row-start / col-start / row-end / col-end"`. |
-| `dk-furniture` | Header and footer (`slot="header"`, `slot="footer"`) laid over a body that fills the slide. Pads the header and footer, not the body. |
+| `dk-furniture` | Header and footer (`slot="header"`, `slot="footer"`) laid over a body that fills the slide. The header and footer sit centered in the slide margin, so a padded body never touches them. The body isn't padded. |
 | `dk-nav` | A row with `slot="start"`, `slot="center"` and `slot="end"`. Use it as a `dk-furniture` header or footer. |
 | `dk-page-n` | The current slide number. |
 | `dk-cover-image` | Wraps an `img`, `picture` or `video` and crops it to fill its box. |
@@ -70,7 +70,7 @@ Use plain HTML elements. They are already styled:
 - `small`: small (28px) and muted. `pre` is small too.
 - `dk-furniture` headers and footers: extra small (20px).
 
-To make an element look different from its tag, use a class: `heading`, `body`, `sm`, `xsm`, `sans` (the default), `serif`, `center`, `right`. `sm` and `xsm` only set the size, so they combine: `class="heading sm"`. `serif`, `sans`, `center` and `right` also work on a container such as `dk-stack`, but not on `dk-page` itself.
+To make an element look different from its tag, use a class: `heading`, `body`, `sm`, `xsm`, `sans` (the default), `serif`, `center`, `right`. `sm` and `xsm` only set the size, so they combine: `class="heading sm"`. `serif`, `sans`, `center` and `right` also work on a container such as `dk-stack`, or on `dk-page` for the whole slide.
 
 ## Fit
 

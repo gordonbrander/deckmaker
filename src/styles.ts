@@ -38,7 +38,7 @@ export const styles = css`
       --muted: hsl(from currentColor h s l / 0.05);
       --muted-foreground: hsl(from currentColor h s l / 0.7);
       --border: hsl(from currentColor h s l / 0.2);
-      --letterbox: hsl(0 0% 0%);
+      --letterbox: hsl(0 0% 8%);
 
       --font-sans: system-ui, sans-serif;
       --font-serif: ui-serif, Georgia, serif;
@@ -61,7 +61,7 @@ export const styles = css`
       --font-weight-heading: 600;
 
       --slide-padding: calc(var(--unit) * 24);
-      --slide-bleed: calc(var(--unit) * 6);
+      --slide-bleed: calc(var(--unit) * 8);
       /* Used by gap="sm" and gap="lg"; anything else gets --gap. */
       --gap: calc(var(--unit) * 8);
       --gap-sm: calc(var(--unit) * 4);
@@ -151,19 +151,27 @@ export const styles = css`
       }
     }
 
+    /* The header and footer are as tall as the slide padding, with their
+       content centered, so they sit in the middle of the margin. */
     dk-furniture {
       & > [slot="header"] {
         color: var(--muted-foreground);
         font-size: var(--font-size-xsm);
         line-height: var(--line-height-xsm);
-        padding: var(--slide-bleed) var(--slide-bleed) 0;
+        box-sizing: border-box;
+        height: var(--slide-padding);
+        padding: 0 var(--slide-bleed);
+        align-content: center;
       }
 
       & > [slot="footer"] {
         color: var(--muted-foreground);
         font-size: var(--font-size-xsm);
         line-height: var(--line-height-xsm);
-        padding: 0 var(--slide-bleed) var(--slide-bleed);
+        box-sizing: border-box;
+        height: var(--slide-padding);
+        padding: 0 var(--slide-bleed);
+        align-content: center;
       }
     }
 
@@ -202,7 +210,7 @@ export const styles = css`
 
     /* Typography */
 
-    dk-page h1 {
+    dk-deck h1 {
       margin: 0;
       font-family: var(--font-heading);
       font-size: var(--font-size-heading);
@@ -211,7 +219,7 @@ export const styles = css`
       text-wrap: balance;
     }
 
-    dk-page h2 {
+    dk-deck h2 {
       margin: 0;
       font-family: var(--font-heading);
       font-size: var(--font-size-heading);
@@ -220,7 +228,7 @@ export const styles = css`
       text-wrap: balance;
     }
 
-    dk-page h3 {
+    dk-deck h3 {
       margin: 0;
       font-family: var(--font-heading);
       font-size: var(--font-size-body);
@@ -229,7 +237,7 @@ export const styles = css`
       text-wrap: balance;
     }
 
-    dk-page h4 {
+    dk-deck h4 {
       margin: 0;
       font-family: var(--font-heading);
       font-size: var(--font-size-body);
@@ -238,60 +246,60 @@ export const styles = css`
       text-wrap: balance;
     }
 
-    dk-page p {
+    dk-deck p {
       margin: 0;
       text-wrap: pretty;
     }
 
-    dk-page ul {
+    dk-deck ul {
       margin: 0;
       padding-inline-start: var(--list-indent);
     }
 
-    dk-page ol {
+    dk-deck ol {
       margin: 0;
       padding-inline-start: var(--list-indent);
     }
 
-    dk-page li {
+    dk-deck li {
       text-wrap: pretty;
     }
 
-    dk-page dl {
+    dk-deck dl {
       margin: 0;
     }
 
-    dk-page dd {
-      margin: 0;
-      text-wrap: pretty;
-    }
-
-    dk-page figure {
-      margin: 0;
-    }
-
-    dk-page blockquote {
+    dk-deck dd {
       margin: 0;
       text-wrap: pretty;
     }
 
-    dk-page small {
+    dk-deck figure {
+      margin: 0;
+    }
+
+    dk-deck blockquote {
+      margin: 0;
+      text-wrap: pretty;
+    }
+
+    dk-deck small {
       color: var(--muted-foreground);
       font-size: var(--font-size-sm);
       line-height: var(--line-height-sm);
     }
 
-    dk-page a {
+    dk-deck a {
       color: var(--primary);
     }
 
-    dk-page code {
+    dk-deck code {
       font-family: var(--font-mono);
       /* Shorter than the text around it, so it never stretches the line. */
       line-height: calc(var(--unit) * 5);
     }
 
-    dk-page pre {
+    dk-deck pre {
       margin: 0;
       padding: calc(var(--unit) * 8);
       border: 1px solid var(--border);
@@ -303,7 +311,7 @@ export const styles = css`
 
     /* Utilities. Last, so they win over the element styles. */
 
-    dk-page .heading {
+    dk-deck .heading {
       font-family: var(--font-heading);
       font-size: var(--font-size-heading);
       font-weight: var(--font-weight-heading);
@@ -311,7 +319,7 @@ export const styles = css`
       text-wrap: balance;
     }
 
-    dk-page .body {
+    dk-deck .body {
       font-family: var(--font-body);
       font-size: var(--font-size-body);
       font-weight: normal;
@@ -320,34 +328,40 @@ export const styles = css`
     }
 
     /* Size only, so these combine with .heading and .body. */
-    dk-page .sm {
+    dk-deck .sm {
       font-size: var(--font-size-sm);
       line-height: var(--line-height-sm);
     }
 
-    dk-page .xsm {
+    dk-deck .xsm {
       font-size: var(--font-size-xsm);
       line-height: var(--line-height-xsm);
     }
 
     /* These set the tokens too, so headings inside a container follow. */
-    dk-page .sans {
+    dk-deck .sans {
       --font-body: var(--font-sans);
       --font-heading: var(--font-sans);
       font-family: var(--font-sans);
     }
 
-    dk-page .serif {
+    dk-deck .serif {
       --font-body: var(--font-serif);
       --font-heading: var(--font-serif);
       font-family: var(--font-serif);
     }
 
-    dk-page .center {
+    /* Padding only, so the element keeps its own layout. */
+    dk-deck .pad {
+      box-sizing: border-box;
+      padding: var(--slide-padding);
+    }
+
+    dk-deck .center {
       text-align: center;
     }
 
-    dk-page .right {
+    dk-deck .right {
       text-align: right;
     }
   }
