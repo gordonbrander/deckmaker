@@ -38,7 +38,9 @@ export const styles = css`
       --muted-color: hsl(from currentColor h s l / 0.7);
       --border-color: hsl(from currentColor h s l / 0.2);
 
-      --font-body: system-ui, sans-serif;
+      --sans-serif: system-ui, sans-serif;
+      --serif: ui-serif, Georgia, serif;
+      --font-body: var(--sans-serif);
       --font-heading: var(--font-body);
       --font-mono: ui-monospace, monospace;
 
@@ -324,6 +326,19 @@ export const styles = css`
     dk-page .xsm {
       font-size: var(--font-size-x-small);
       line-height: var(--line-height-x-small);
+    }
+
+    /* These set the tokens too, so headings inside a container follow. */
+    dk-page .sans-serif {
+      --font-body: var(--sans-serif);
+      --font-heading: var(--sans-serif);
+      font-family: var(--sans-serif);
+    }
+
+    dk-page .serif {
+      --font-body: var(--serif);
+      --font-heading: var(--serif);
+      font-family: var(--serif);
     }
 
     dk-page .center {

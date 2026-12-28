@@ -70,7 +70,7 @@ Use plain HTML elements. They are already styled:
 - `small`: small (28px) and muted. `pre` is small too.
 - Sandwich headers and footers: extra small (20px).
 
-To make an element look different from its tag, use a class: `heading`, `body`, `sm`, `xsm`, `center`, `right`. `sm` and `xsm` only set the size, so they combine: `class="heading sm"`.
+To make an element look different from its tag, use a class: `heading`, `body`, `sm`, `xsm`, `sans-serif` (the default), `serif`, `center`, `right`. `sm` and `xsm` only set the size, so they combine: `class="heading sm"`. `serif`, `sans-serif`, `center` and `right` also work on a container such as `dk-stack`, but not on `dk-page` itself.
 
 ## Fit
 
@@ -194,7 +194,7 @@ Keep image files in the repo and link to them with relative paths. Every `img` n
 
 ## Restyling
 
-- Override tokens rather than properties: on `dk-page` for one slide, on `dk-deck` for the whole deck. The common ones are `--background-color`, `--text-color`, `--theme-color`, `--surface-color`, `--font-body` and `--font-heading`.
+- Override tokens rather than properties: on `dk-page` for one slide, on `dk-deck` for the whole deck. The common ones are `--background-color`, `--text-color`, `--theme-color`, `--surface-color`, `--font-body` and `--font-heading`. For a serif deck, set both fonts to `var(--serif)` on `dk-deck`.
 - On a dark slide, set `--text-color` too. Also set `--theme-color` if it has links and `--surface-color` if it has a `pre`.
 - Write lengths as multiples of the unit, `calc(var(--unit) * 8)`, and colors as `hsl()`.
 - Set `font-size` and `line-height` together. Line heights are fixed lengths, so they don't follow the size.
