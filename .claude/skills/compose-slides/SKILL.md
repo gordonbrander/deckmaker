@@ -1,6 +1,6 @@
 ---
 name: compose-slides
-description: Write or edit slide decks in this repo using its dk- HTML tags (dk-deck, dk-page, dk-stack, dk-columns, dk-grid, dk-furniture and so on). Use when asked to make a deck, add, lay out or restyle a slide, or turn notes or an outline into slides.
+description: Write or edit slide decks in this repo using its dk- HTML tags (dk-deck, dk-page, dk-vstack, dk-hstack, dk-columns, dk-grid, dk-furniture and so on). Use when asked to make a deck, add, lay out or restyle a slide, or turn notes or an outline into slides.
 ---
 
 # Compose slides
@@ -46,8 +46,10 @@ A deck is one hand-written HTML file. Each `<dk-page>` is a 1920×1080 slide tha
 | Tag | What it does |
 |---|---|
 | `dk-page` | One slide. Direct children each fill the slide and stack on top of each other, later ones in front. |
-| `dk-pad` | The standard slide margin. Takes **one** child. Nothing is padded without it, or without `class="pad"`, which adds the same margin to a layout tag directly: `<dk-stack class="pad">`. Use one or the other, not both, and never put `pad` on `dk-page`: it does nothing on screen and breaks printing. |
-| `dk-stack` | Vertical stack, centered vertically. Top-align with `style="justify-content: start"`. |
+| `dk-pad` | The standard slide margin. Takes **one** child. Nothing is padded without it, or without `class="pad"`, which adds the same margin to a layout tag directly: `<dk-vstack class="pad">`. Use one or the other, not both, and never put `pad` on `dk-page`: it does nothing on screen and breaks printing. |
+| `dk-vstack` | Vertical stack. `valign="start"`, `valign="center"` (the default) or `valign="end"` places the content at the top, middle or bottom. |
+| `dk-hstack` | A row of items, each as wide as its content. Takes the same `valign`. For equal widths use `dk-columns`. |
+| `dk-spacer` | Empty. Fills the free space in a `dk-vstack` or `dk-hstack`, pushing what follows to the far end. Use several to share the space equally. |
 | `dk-columns` | Every child is an equal column. For ⅓ + ⅔, put `style="grid-column: span 2"` on the wide child. |
 | `dk-grid` | 12 columns × 6 rows. Place children with `style="grid-area: row-start / col-start / row-end / col-end"`. |
 | `dk-furniture` | Header and footer (`slot="header"`, `slot="footer"`) laid over a body that fills the slide. The header and footer sit centered in the slide margin, so a padded body never touches them. The body isn't padded. |
@@ -56,9 +58,9 @@ A deck is one hand-written HTML file. Each `<dk-page>` is a 1920×1080 slide tha
 | `dk-cover-image` | Wraps an `img`, `picture` or `video` and crops it to fill its box. |
 | `dk-speaker-notes` | Hidden notes. Put it directly inside `dk-page`. |
 
-`dk-stack`, `dk-columns`, `dk-grid` and `dk-nav` take `gap="sm"`, `gap="normal"` (the default) or `gap="lg"`. It isn't inherited. Use `sm` to group things that belong together and `lg` to separate groups.
+`dk-vstack`, `dk-hstack`, `dk-columns`, `dk-grid` and `dk-nav` take `gap="sm"`, `gap="normal"` (the default), `gap="lg"` or `gap="none"`. It isn't inherited. Use `sm` to group things that belong together and `lg` to separate groups.
 
-Reach for `dk-stack` first, then `dk-columns`. Use `dk-grid` only when those two can't express the layout.
+Reach for `dk-vstack` first, then `dk-hstack` or `dk-columns`. Use `dk-grid` only when those can't express the layout.
 
 ## Text
 
@@ -70,7 +72,7 @@ Use plain HTML elements. They are already styled:
 - `small`: small (28px) and muted. `pre` is small too.
 - `dk-furniture` headers and footers: extra small (20px).
 
-To make an element look different from its tag, use a class: `heading`, `body`, `sm`, `xsm`, `sans` (the default), `serif`, `center`, `right`. `sm` and `xsm` only set the size, so they combine: `class="heading sm"`. `serif`, `sans`, `center` and `right` also work on a container such as `dk-stack`, or on `dk-page` for the whole slide.
+To make an element look different from its tag, use a class: `heading`, `body`, `sm`, `xsm`, `sans` (the default), `serif`, `center`, `right`. `sm` and `xsm` only set the size, so they combine: `class="heading sm"`. `serif`, `sans`, `center` and `right` also work on a container such as `dk-vstack`, or on `dk-page` for the whole slide.
 
 ## Fit
 
@@ -87,11 +89,11 @@ Title:
 ```html
 <dk-page id="title">
   <dk-pad>
-    <dk-stack>
+    <dk-vstack>
       <h1>Deck title</h1>
       <p>One line on what this is about.</p>
       <small>Name, date</small>
-    </dk-stack>
+    </dk-vstack>
   </dk-pad>
   <dk-speaker-notes>What to say here.</dk-speaker-notes>
 </dk-page>
@@ -102,45 +104,45 @@ Heading over columns:
 ```html
 <dk-page id="three-points">
   <dk-pad>
-    <dk-stack gap="lg">
+    <dk-vstack gap="lg">
       <h2>Three things changed</h2>
       <dk-columns>
-        <dk-stack gap="sm">
+        <dk-vstack gap="sm">
           <h3>First</h3>
           <p>A short explanation.</p>
-        </dk-stack>
-        <dk-stack gap="sm">
+        </dk-vstack>
+        <dk-vstack gap="sm">
           <h3>Second</h3>
           <p>A short explanation.</p>
-        </dk-stack>
-        <dk-stack gap="sm">
+        </dk-vstack>
+        <dk-vstack gap="sm">
           <h3>Third</h3>
           <p>A short explanation.</p>
-        </dk-stack>
+        </dk-vstack>
       </dk-columns>
-    </dk-stack>
+    </dk-vstack>
   </dk-pad>
 </dk-page>
 ```
 
-Columns center their contents, so uneven columns don't line up at the top. When text lengths differ, add `style="justify-content: start"` to each column's stack.
+Columns center their contents, so uneven columns don't line up at the top. When text lengths differ, add `valign="start"` to each column's stack.
 
 Text beside an image, one third to two thirds. `flex: 1` makes the columns fill the height left under the heading, which images need:
 
 ```html
 <dk-page id="text-and-image">
   <dk-pad>
-    <dk-stack>
+    <dk-vstack>
       <h2>The image does the work</h2>
       <dk-columns style="flex: 1">
-        <dk-stack>
+        <dk-vstack>
           <p>A sentence or two about it.</p>
-        </dk-stack>
+        </dk-vstack>
         <dk-cover-image style="grid-column: span 2">
           <img src="./hills.svg" alt="Purple hills at dusk">
         </dk-cover-image>
       </dk-columns>
-    </dk-stack>
+    </dk-vstack>
   </dk-pad>
 </dk-page>
 ```
@@ -156,10 +158,10 @@ Header, footer and a half-bleed image. Only the text side gets a `dk-pad`. Heade
     </dk-nav>
     <dk-columns>
       <dk-pad>
-        <dk-stack>
+        <dk-vstack>
           <h2>Half-bleed</h2>
           <p>The image runs to the edge.</p>
-        </dk-stack>
+        </dk-vstack>
       </dk-pad>
       <dk-cover-image>
         <img src="./hills.svg" alt="Purple hills at dusk">
@@ -180,10 +182,10 @@ Text over a full-bleed image. The order matters: image first, text after it:
     <img src="./hills.svg" alt="Purple hills at dusk">
   </dk-cover-image>
   <dk-pad>
-    <dk-stack style="justify-content: start">
+    <dk-vstack valign="start">
       <h2>Text over a photo</h2>
       <p>Keep it over a calm part of the image.</p>
-    </dk-stack>
+    </dk-vstack>
   </dk-pad>
 </dk-page>
 ```

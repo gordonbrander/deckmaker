@@ -61,8 +61,9 @@ export const styles = css`
       --font-weight-heading: 600;
 
       --slide-padding: calc(var(--unit) * 24);
-      --slide-bleed: calc(var(--unit) * 8);
-      /* Used by gap="sm" and gap="lg"; anything else gets --gap. */
+      --slide-bleed: calc(var(--unit) * 10);
+      /* Used by gap="sm" and gap="lg". gap="none" is 0, anything else
+         gets --gap. */
       --gap: calc(var(--unit) * 8);
       --gap-sm: calc(var(--unit) * 4);
       --gap-lg: calc(var(--unit) * 20);
@@ -108,6 +109,10 @@ export const styles = css`
       &[gap="lg"] {
         gap: var(--gap-lg);
       }
+
+      &[gap="none"] {
+        gap: 0;
+      }
     }
 
     /* Every child is an equal column. For 1/3 + 2/3, give one child
@@ -130,9 +135,13 @@ export const styles = css`
       &[gap="lg"] {
         gap: var(--gap-lg);
       }
+
+      &[gap="none"] {
+        gap: 0;
+      }
     }
 
-    dk-stack {
+    dk-vstack {
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -142,6 +151,14 @@ export const styles = css`
       min-width: 0;
       min-height: 0;
 
+      &[valign="start"] {
+        justify-content: start;
+      }
+
+      &[valign="end"] {
+        justify-content: end;
+      }
+
       &[gap="sm"] {
         gap: var(--gap-sm);
       }
@@ -149,6 +166,45 @@ export const styles = css`
       &[gap="lg"] {
         gap: var(--gap-lg);
       }
+
+      &[gap="none"] {
+        gap: 0;
+      }
+    }
+
+    dk-hstack {
+      display: flex;
+      align-items: center;
+      align-self: stretch;
+      gap: var(--gap);
+      box-sizing: border-box;
+      min-width: 0;
+      min-height: 0;
+
+      &[valign="start"] {
+        align-items: start;
+      }
+
+      &[valign="end"] {
+        align-items: end;
+      }
+
+      &[gap="sm"] {
+        gap: var(--gap-sm);
+      }
+
+      &[gap="lg"] {
+        gap: var(--gap-lg);
+      }
+
+      &[gap="none"] {
+        gap: 0;
+      }
+    }
+
+    /* Takes up the free space in a dk-vstack or dk-hstack. */
+    dk-spacer {
+      flex: 1;
     }
 
     /* The header and footer are as tall as the slide padding, with their
@@ -184,6 +240,10 @@ export const styles = css`
 
       &[gap="lg"] {
         gap: var(--gap-lg);
+      }
+
+      &[gap="none"] {
+        gap: 0;
       }
     }
 
