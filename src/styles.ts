@@ -11,8 +11,9 @@ export function adoptStyles(
 }
 
 /**
- * Styles for the plain HTML inside slides, and utility classes. Components
- * style themselves. Layered, so any unlayered author CSS wins.
+ * Every design token, plus styles for the plain HTML inside slides and utility
+ * classes. Components style themselves, but take their values from the tokens.
+ * Layered, so any unlayered author CSS wins.
  */
 export const styles = css`
   @layer deck {
@@ -25,161 +26,212 @@ export const styles = css`
       margin: 0;
     }
 
-    /* Elements */
+    dk-deck {
+      /* Tokens */
 
-    dk-deck h1 {
-      margin: 0;
-      font-family: var(--font-heading);
-      font-size: var(--font-size-heading);
-      font-weight: var(--font-weight-heading);
-      line-height: var(--line-height-heading);
-      text-wrap: balance;
-    }
+      /* Every variable the components and styles use. Override them on
+         dk-deck, or on dk-page for one slide. Ones that others are built
+         from, such as --unit, only carry through when set on dk-deck. */
 
-    dk-deck h2 {
-      margin: 0;
-      font-family: var(--font-heading);
-      font-size: var(--font-size-heading);
-      font-weight: var(--font-weight-heading);
-      line-height: var(--line-height-heading);
-      text-wrap: balance;
-    }
+      --unit: 4px;
 
-    dk-deck h3 {
-      margin: 0;
-      font-family: var(--font-heading);
-      font-size: var(--font-size-body);
-      font-weight: var(--font-weight-heading);
-      line-height: var(--line-height-body);
-      text-wrap: balance;
-    }
+      /* As in shadcn/ui: a bare name is a background, and -foreground is
+         the text that goes on it. */
+      --background: hsl(0 0% 0%);
+      --foreground: hsl(0 0% 95%);
+      --primary: hsl(222 90% 70%);
+      --primary-foreground: hsl(0 0% 0%);
+      /* currentColor resolves where these are used, so they follow the
+         text color of each slide. */
+      --muted: hsl(from currentColor h s l / 0.05);
+      --muted-foreground: hsl(from currentColor h s l / 0.7);
+      --border: hsl(from currentColor h s l / 0.2);
+      --letterbox: hsl(0 0% 8%);
 
-    dk-deck h4 {
-      margin: 0;
-      font-family: var(--font-heading);
-      font-size: var(--font-size-body);
-      font-weight: var(--font-weight-heading);
-      line-height: var(--line-height-body);
-      text-wrap: balance;
-    }
-
-    dk-deck p {
-      margin: 0;
-      text-wrap: pretty;
-    }
-
-    dk-deck ul {
-      margin: 0;
-      padding-inline-start: var(--list-indent);
-    }
-
-    dk-deck ol {
-      margin: 0;
-      padding-inline-start: var(--list-indent);
-    }
-
-    dk-deck li {
-      text-wrap: pretty;
-    }
-
-    dk-deck dl {
-      margin: 0;
-    }
-
-    dk-deck dd {
-      margin: 0;
-      text-wrap: pretty;
-    }
-
-    dk-deck figure {
-      margin: 0;
-    }
-
-    dk-deck blockquote {
-      margin: 0;
-      text-wrap: pretty;
-    }
-
-    dk-deck small {
-      color: var(--muted-foreground);
-      font-size: var(--font-size-sm);
-      line-height: var(--line-height-sm);
-    }
-
-    dk-deck a {
-      color: var(--primary);
-    }
-
-    dk-deck code {
-      font-family: var(--font-mono);
-      /* Shorter than the text around it, so it never stretches the line. */
-      line-height: calc(var(--unit) * 5);
-    }
-
-    dk-deck pre {
-      margin: 0;
-      padding: calc(var(--unit) * 8);
-      border: 1px solid var(--border);
-      background: var(--muted);
-      font-family: var(--font-mono);
-      font-size: var(--font-size-sm);
-      line-height: var(--line-height-sm);
-    }
-
-    /* Utilities. Last, so they win over the element styles. */
-
-    dk-deck .heading {
-      font-family: var(--font-heading);
-      font-size: var(--font-size-heading);
-      font-weight: var(--font-weight-heading);
-      line-height: var(--line-height-heading);
-      text-wrap: balance;
-    }
-
-    dk-deck .body {
-      font-family: var(--font-body);
-      font-size: var(--font-size-body);
-      font-weight: normal;
-      line-height: var(--line-height-body);
-      text-wrap: pretty;
-    }
-
-    /* Size only, so these combine with .heading and .body. */
-    dk-deck .sm {
-      font-size: var(--font-size-sm);
-      line-height: var(--line-height-sm);
-    }
-
-    dk-deck .xsm {
-      font-size: var(--font-size-xsm);
-      line-height: var(--line-height-xsm);
-    }
-
-    /* These set the tokens too, so headings inside a container follow. */
-    dk-deck .sans {
+      --font-sans: system-ui, sans-serif;
+      --font-serif: ui-serif, Georgia, serif;
       --font-body: var(--font-sans);
-      --font-heading: var(--font-sans);
-      font-family: var(--font-sans);
-    }
+      --font-heading: var(--font-body);
+      --font-mono: ui-monospace, monospace;
 
-    dk-deck .serif {
-      --font-body: var(--font-serif);
-      --font-heading: var(--font-serif);
-      font-family: var(--font-serif);
-    }
+      /* Augmented fourth: 5, 7, 10, 14, 20, 28 units, each step x sqrt(2).
+         Heading skips two steps. Line heights are fixed lengths, so set
+         them together with the size. */
+      --font-size-xsm: calc(var(--unit) * 5);
+      --line-height-xsm: calc(var(--unit) * 7);
+      --font-size-sm: calc(var(--unit) * 7);
+      --line-height-sm: calc(var(--unit) * 10);
+      --font-size-body: calc(var(--unit) * 10);
+      --line-height-body: calc(var(--unit) * 14);
+      --font-size-heading: calc(var(--unit) * 28);
+      --line-height-heading: calc(var(--unit) * 28);
 
-    /* Padding only, so the element keeps its own layout. */
-    dk-deck .pad {
-      box-sizing: border-box;
-      padding: var(--slide-padding);
-    }
+      --font-weight-heading: 600;
 
-    dk-deck .center {
-      text-align: center;
-    }
+      --slide-padding: calc(var(--unit) * 24);
+      --slide-bleed: calc(var(--unit) * 10);
+      --gap: calc(var(--unit) * 8);
+      /* For gap="sm" and gap="lg". */
+      --gap-sm: calc(var(--unit) * 4);
+      --gap-lg: calc(var(--unit) * 20);
+      --list-indent: calc(var(--unit) * 12);
 
-    dk-deck .right {
-      text-align: right;
+      /* Elements */
+
+      h1 {
+        margin: 0;
+        font-family: var(--font-heading);
+        font-size: var(--font-size-heading);
+        font-weight: var(--font-weight-heading);
+        line-height: var(--line-height-heading);
+        text-wrap: balance;
+      }
+
+      h2 {
+        margin: 0;
+        font-family: var(--font-heading);
+        font-size: var(--font-size-heading);
+        font-weight: var(--font-weight-heading);
+        line-height: var(--line-height-heading);
+        text-wrap: balance;
+      }
+
+      h3 {
+        margin: 0;
+        font-family: var(--font-heading);
+        font-size: var(--font-size-body);
+        font-weight: var(--font-weight-heading);
+        line-height: var(--line-height-body);
+        text-wrap: balance;
+      }
+
+      h4 {
+        margin: 0;
+        font-family: var(--font-heading);
+        font-size: var(--font-size-body);
+        font-weight: var(--font-weight-heading);
+        line-height: var(--line-height-body);
+        text-wrap: balance;
+      }
+
+      p {
+        margin: 0;
+        text-wrap: pretty;
+      }
+
+      ul {
+        margin: 0;
+        padding-inline-start: var(--list-indent);
+      }
+
+      ol {
+        margin: 0;
+        padding-inline-start: var(--list-indent);
+      }
+
+      li {
+        text-wrap: pretty;
+      }
+
+      dl {
+        margin: 0;
+      }
+
+      dd {
+        margin: 0;
+        text-wrap: pretty;
+      }
+
+      figure {
+        margin: 0;
+      }
+
+      blockquote {
+        margin: 0;
+        text-wrap: pretty;
+      }
+
+      small {
+        color: var(--muted-foreground);
+        font-size: var(--font-size-sm);
+        line-height: var(--line-height-sm);
+      }
+
+      a {
+        color: var(--primary);
+      }
+
+      code {
+        font-family: var(--font-mono);
+        /* Shorter than the text around it, so it never stretches the line. */
+        line-height: calc(var(--unit) * 5);
+      }
+
+      pre {
+        margin: 0;
+        padding: calc(var(--unit) * 8);
+        border: 1px solid var(--border);
+        background: var(--muted);
+        font-family: var(--font-mono);
+        font-size: var(--font-size-sm);
+        line-height: var(--line-height-sm);
+      }
+
+      /* Utilities. Last, so they win over the element styles. */
+
+      .heading {
+        font-family: var(--font-heading);
+        font-size: var(--font-size-heading);
+        font-weight: var(--font-weight-heading);
+        line-height: var(--line-height-heading);
+        text-wrap: balance;
+      }
+
+      .body {
+        font-family: var(--font-body);
+        font-size: var(--font-size-body);
+        font-weight: normal;
+        line-height: var(--line-height-body);
+        text-wrap: pretty;
+      }
+
+      /* Size only, so these combine with .heading and .body. */
+      .sm {
+        font-size: var(--font-size-sm);
+        line-height: var(--line-height-sm);
+      }
+
+      .xsm {
+        font-size: var(--font-size-xsm);
+        line-height: var(--line-height-xsm);
+      }
+
+      /* These set the tokens too, so headings inside a container follow. */
+      .sans {
+        --font-body: var(--font-sans);
+        --font-heading: var(--font-sans);
+        font-family: var(--font-sans);
+      }
+
+      .serif {
+        --font-body: var(--font-serif);
+        --font-heading: var(--font-serif);
+        font-family: var(--font-serif);
+      }
+
+      /* Padding only, so the element keeps its own layout. */
+      .pad {
+        box-sizing: border-box;
+        padding: var(--slide-padding);
+      }
+
+      .center {
+        text-align: center;
+      }
+
+      .right {
+        text-align: right;
+      }
     }
   }
 `;

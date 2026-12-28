@@ -7,7 +7,7 @@ description: Write or edit slide decks in this repo using its dk- HTML tags (dk-
 
 A deck is one hand-written HTML file. Each `<dk-page>` is a 1920×1080 slide that scales to fit the window. Compose the tags below. Don't add new components, and only write CSS when no tag, attribute or class does the job.
 
-`src/dk-deck.ts` is the source of truth for tokens (colors, type and spacing), and `src/styles.ts` for plain HTML elements and utility classes. `index.html` is a working demo. If either disagrees with this file, trust them.
+`src/styles.ts` is the source of truth for tokens (colors, type and spacing), plain HTML elements and utility classes. `index.html` is a working demo. If either disagrees with this file, trust them.
 
 ## Before writing
 
