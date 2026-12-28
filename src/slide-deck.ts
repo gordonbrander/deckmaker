@@ -53,6 +53,8 @@ export class SlideDeck extends LitElement {
         width: 25vw;
         height: auto;
         aspect-ratio: 16 / 9;
+        /* Keeps black slides visible against the black background. */
+        outline: 1px solid var(--border, transparent);
         cursor: pointer;
       }
 

@@ -196,7 +196,8 @@ Keep image files in the repo and link to them with relative paths. Every `img` n
 
 - Override tokens rather than properties: on `dk-page` for one slide, on `dk-deck` for the whole deck. The common ones are `--background`, `--foreground`, `--primary`, `--muted`, `--font-body` and `--font-heading`. For a serif deck, set both fonts to `var(--font-serif)` on `dk-deck`.
 - Color names follow shadcn/ui: a bare name is a background and `-foreground` is the text on it. Set them in pairs: `--background` with `--foreground`, `--primary` with `--primary-foreground`. `--muted` is a subtle box background, not muted text; that is `--muted-foreground`.
-- `--muted`, `--muted-foreground` and `--border` follow the text color, so dark slides don't need to set them. Do set `--primary` if a dark slide has links.
+- `--muted`, `--muted-foreground` and `--border` follow the text color, so they rarely need setting.
+- Slides are dark by default: light text on black. For a light slide, set `--background: hsl(0 0% 100%); --foreground: hsl(222 30% 12%)`, plus `--primary: hsl(222 80% 48%)` if it has links.
 - Write lengths as multiples of the unit, `calc(var(--unit) * 8)`, and colors as `hsl()`.
 - Set `font-size` and `line-height` together. Line heights are fixed lengths, so they don't follow the size.
 - The defaults are in a cascade layer, so any CSS in the deck's own `<style>` wins without `!important`.

@@ -29,10 +29,10 @@ export const styles = css`
 
       /* As in shadcn/ui: a bare name is a background, and -foreground is
          the text that goes on it. */
-      --background: hsl(0 0% 100%);
-      --foreground: hsl(222 30% 12%);
-      --primary: hsl(222 80% 48%);
-      --primary-foreground: hsl(0 0% 100%);
+      --background: hsl(0 0% 0%);
+      --foreground: hsl(0 0% 95%);
+      --primary: hsl(222 90% 70%);
+      --primary-foreground: hsl(0 0% 0%);
       /* currentColor resolves where these are used, so they follow the
          text color of each slide. */
       --muted: hsl(from currentColor h s l / 0.05);
