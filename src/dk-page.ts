@@ -23,6 +23,10 @@ export class DkPage extends LitElement {
       height: 100%;
       overflow: hidden;
       print-color-adjust: exact;
+      /* Around the slide. The slide itself is painted by .stage. */
+      background: var(--letterbox);
+      color: var(--foreground);
+      font: var(--font-size-body) / var(--line-height-body) var(--font-body);
     }
 
     .stage {
@@ -34,7 +38,7 @@ export class DkPage extends LitElement {
       width: var(--_width);
       height: var(--_height);
       overflow: hidden;
-      background: var(--background, Canvas);
+      background: var(--background);
       transform: translate(-50%, -50%) scale(var(--_scale, 1));
     }
 

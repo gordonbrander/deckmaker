@@ -7,7 +7,7 @@ description: Write or edit slide decks in this repo using its dk- HTML tags (dk-
 
 A deck is one hand-written HTML file. Each `<dk-page>` is a 1920×1080 slide that scales to fit the window. Compose the tags below. Don't add new components, and only write CSS when no tag, attribute or class does the job.
 
-`src/styles.ts` is the source of truth for sizes and tokens. `index.html` is a working demo. If either disagrees with this file, trust them.
+`src/dk-deck.ts` is the source of truth for tokens (colors, type and spacing), and `src/styles.ts` for plain HTML elements and utility classes. `index.html` is a working demo. If either disagrees with this file, trust them.
 
 ## Before writing
 
@@ -55,7 +55,7 @@ A deck is one hand-written HTML file. Each `<dk-page>` is a 1920×1080 slide tha
 | `dk-furniture` | Header and footer (`slot="header"`, `slot="footer"`) laid over a body that fills the slide. The header and footer sit centered in the slide margin, so a padded body never touches them. The body isn't padded. |
 | `dk-nav` | A row with `slot="start"`, `slot="center"` and `slot="end"`. Use it as a `dk-furniture` header or footer. |
 | `dk-page-n` | The current slide number. |
-| `dk-cover-image` | Wraps an `img`, `picture` or `video` and crops it to fill its box. |
+| `dk-cover-image` | Wraps an `img` or `video` and crops it to fill its box. |
 | `dk-speaker-notes` | Hidden notes. Put it directly inside `dk-page`. |
 
 `dk-vstack`, `dk-hstack`, `dk-columns`, `dk-grid` and `dk-nav` take `gap="sm"`, `gap="normal"` (the default), `gap="lg"` or `gap="none"`. It isn't inherited. Use `sm` to group things that belong together and `lg` to separate groups.
@@ -200,9 +200,10 @@ Keep image files in the repo and link to them with relative paths. Every `img` n
 - Color names follow shadcn/ui: a bare name is a background and `-foreground` is the text on it. Set them in pairs: `--background` with `--foreground`, `--primary` with `--primary-foreground`. `--muted` is a subtle box background, not muted text; that is `--muted-foreground`.
 - `--muted`, `--muted-foreground` and `--border` follow the text color, so they rarely need setting.
 - Slides are dark by default: light text on black. For a light slide, set `--background: hsl(0 0% 100%); --foreground: hsl(222 30% 12%)`, plus `--primary: hsl(222 80% 48%)` if it has links.
+- To change spacing, set `--gap`, `--gap-sm`, `--gap-lg` or `--slide-padding` on `dk-deck` or `dk-page`. For a single element use the plain property, `style="gap: …"`, because a variable also changes everything nested inside.
 - Write lengths as multiples of the unit, `calc(var(--unit) * 8)`, and colors as `hsl()`.
 - Set `font-size` and `line-height` together. Line heights are fixed lengths, so they don't follow the size.
-- The defaults are in a cascade layer, so any CSS in the deck's own `<style>` wins without `!important`.
+- Any CSS in the deck's own `<style>` beats the defaults, including the components' own styles, without `!important`.
 
 ## Links between slides
 
