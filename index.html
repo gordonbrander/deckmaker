@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Slides</title>
+    <style>
+      /* Hide raw content until the components load. */
+      dk-deck:not(:defined) { visibility: hidden; }
+    </style>
+    <script type="module">
+      import { adoptStyles, styles } from "slides";
+      adoptStyles(styles);
+    </script>
+  </head>
+  <body>
+    <dk-deck>
+      <dk-page id="intro">
+        <dk-pad>
+          <dk-stack>
+            <h1>Slides are just HTML</h1>
+            <p>A small set of tags for writing decks by hand.</p>
+            <small>Use the arrow keys to move</small>
+          </dk-stack>
+        </dk-pad>
+        <dk-speaker-notes>Notes stay hidden.</dk-speaker-notes>
+      </dk-page>
+
+      <dk-page id="columns">
+        <dk-pad>
+          <dk-stack>
+            <h2>Every child is an equal column</h2>
+            <dk-columns>
+              <dk-stack>
+                <h3>Two</h3>
+                <p>Add two children for halves.</p>
+              </dk-stack>
+              <dk-stack>
+                <h3>Three</h3>
+                <p>Add three children for thirds.</p>
+              </dk-stack>
+              <dk-stack>
+                <h3>Four</h3>
+                <p>Add four children for quarters.</p>
+              </dk-stack>
+            </dk-columns>
+          </dk-stack>
+        </dk-pad>
+      </dk-page>
+
+      <dk-page id="span">
+        <dk-pad>
+          <dk-stack>
+            <h2>One third, two thirds</h2>
+            <dk-columns style="flex: 1">
+              <dk-stack>
+                <p>The image spans two of three equal columns.</p>
+              </dk-stack>
+              <dk-cover-image style="grid-column: span 2">
+                <img src="./hills.svg" alt="Purple hills at dusk">
+              </dk-cover-image>
+            </dk-columns>
+          </dk-stack>
+        </dk-pad>
+      </dk-page>
+
+      <dk-page id="sandwich">
+        <dk-sandwich>
+          <dk-nav slot="header">
+            <div slot="start">Section title</div>
+            <div slot="center">Deck title</div>
+            <dk-page-n slot="end"></dk-page-n>
+          </dk-nav>
+          <dk-nav slot="footer">
+            <div slot="end">Confidential</div>
+          </dk-nav>
+          <dk-pad>
+            <dk-columns>
+              <dk-stack>
+                <h2>Sandwich</h2>
+                <p>A header and footer around any layout.</p>
+              </dk-stack>
+              <dk-cover-image>
+                <img src="./hills.svg" alt="Purple hills at dusk">
+              </dk-cover-image>
+            </dk-columns>
+          </dk-pad>
+        </dk-sandwich>
+      </dk-page>
+
+      <dk-page id="half-bleed">
+        <dk-sandwich>
+          <dk-nav slot="header">
+            <div slot="start">Section title</div>
+            <dk-page-n slot="end" style="color: hsl(0 0% 100%)"></dk-page-n>
+          </dk-nav>
+          <dk-nav slot="footer">
+            <div slot="end" style="color: hsl(0 0% 100%)">Confidential</div>
+          </dk-nav>
+          <dk-columns>
+            <dk-pad>
+              <dk-stack>
+                <h2>Half-bleed</h2>
+                <p>Only the text is padded, so the image runs to the edge.</p>
+              </dk-stack>
+            </dk-pad>
+            <dk-cover-image>
+              <img src="./hills.svg" alt="Purple hills at dusk">
+            </dk-cover-image>
+          </dk-columns>
+        </dk-sandwich>
+      </dk-page>
+
+      <dk-page>
+        <dk-pad>
+          <dk-grid>
+            <h2 style="grid-area: 1 / 1 / 2 / 13">Snap content to a 12×6 grid</h2>
+            <dk-stack style="grid-area: 2 / 1 / 7 / 6">
+              <p>Place anything with <code>grid-area</code>.</p>
+              <p><a href="#?id=cover">Jump to the cover image</a></p>
+            </dk-stack>
+            <dk-cover-image style="grid-area: 2 / 7 / 7 / 13">
+              <img src="./hills.svg" alt="Purple hills at dusk">
+            </dk-cover-image>
+          </dk-grid>
+        </dk-pad>
+      </dk-page>
+
+      <dk-page
+        id="cover"
+        style="--background-color: hsl(245 45% 12%); --text-color: hsl(0 0% 100%)"
+      >
+        <dk-cover-image>
+          <img src="./hills.svg" alt="Purple hills at dusk">
+        </dk-cover-image>
+        <dk-pad>
+          <dk-stack style="justify-content: start">
+            <h1>Text over a photo</h1>
+            <p>Children of a page overlap in source order.</p>
+            <small>Muted text follows this slide’s text color</small>
+          </dk-stack>
+        </dk-pad>
+      </dk-page>
+    </dk-deck>
+  </body>
+</html>
