@@ -57,6 +57,7 @@ A deck is one hand-written HTML file. Each `<dk-page>` is a 1920×1080 slide tha
 | `dk-page-n` | The current slide number. |
 | `dk-cover-image` | Wraps an `img` or `video` and crops it to fill its box. |
 | `dk-speaker-notes` | Hidden notes. Put it directly inside `dk-page`. |
+| `dk-post-fx` | Draws its content through visual effects. See "Post effects". |
 
 `dk-vstack`, `dk-hstack`, `dk-columns`, `dk-grid` and `dk-nav` take `gap="sm"`, `gap="normal"` (the default), `gap="lg"` or `gap="none"`. It isn't inherited. Use `sm` to group things that belong together and `lg` to separate groups.
 
@@ -81,6 +82,38 @@ Anything that doesn't fit is cut off or overlaps, with no warning. The space ins
 - Headings hold about 30 characters per line at full width, and half that in a half-width column. Aim for one line, two at most.
 - One row of a padded `dk-grid` holds one line of heading. Give a two-line heading two rows.
 - Around five short bullets or three short paragraphs is plenty. If a slide is too full, split it or cut words. Don't shrink the text.
+
+## Post effects
+
+Only use these when asked. Wrap all of a slide's content in `dk-post-fx` and put effect tags inside. They run top to bottom, each on the result of the one before:
+
+```html
+<dk-page id="title">
+  <dk-post-fx>
+    <dk-fx-bloom threshold="0.7"></dk-fx-bloom>
+    <dk-fx-crt></dk-fx-crt>
+    <dk-vstack class="pad">…</dk-vstack>
+  </dk-post-fx>
+</dk-page>
+```
+
+| Tag | Attributes |
+|---|---|
+| `dk-fx-bloom`, `dk-fx-halation` (warm glow) | `threshold`, `intensity`, `size`. For dark slides: they wash out light ones. |
+| `dk-fx-fringe` (split colors) | `intensity` |
+| `dk-fx-vignette` | `intensity`, `start`, `stop` |
+| `dk-fx-grain` | `intensity`, `size` |
+| `dk-fx-crt` | `curve`, `scanlines` |
+| `dk-fx-vhs` | `wobble`, `smear`, `noise` |
+| `dk-fx-glitch` | `interval`, `duration`, `distance` |
+| `dk-fx-halftone`, `dk-fx-dither`, `dk-fx-pixelate`, `dk-fx-ascii` | `size`. All but halftone make body text hard to read. |
+| `dk-fx-wave` | `height`, `count`, `speed` |
+| `dk-fx-underwater` | `height`, `light`, `speed` |
+| `dk-fx-motion-blur` | `duration`, `intensity`. Only shows on moving content. |
+| `dk-fx-ripple` (on click) | `height`, `speed`, `duration` |
+| `dk-fx-magnifier` (follows the pointer) | `zoom`, `size` |
+
+`index.html` shows each one. They need a recent Chrome; other browsers and PDFs show the plain slide.
 
 ## Patterns
 

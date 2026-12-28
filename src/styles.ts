@@ -46,7 +46,7 @@ export const styles = css`
       --muted: hsl(from currentColor h s l / 0.05);
       --muted-foreground: hsl(from currentColor h s l / 0.7);
       --border: hsl(from currentColor h s l / 0.2);
-      --letterbox: hsl(0 0% 8%);
+      --letterbox: hsl(0 0% 0%);
       --laser: var(--primary);
       --selection: hsl(from var(--primary) h s l / 0.4);
 
