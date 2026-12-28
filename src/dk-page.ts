@@ -14,7 +14,7 @@ export const pageContext = createContext<PageState>(Symbol("dk-page"));
  * A fixed-size canvas, scaled to fit its parent and letterboxed.
  * Children overlap in source order.
  */
-export class SlidePage extends LitElement {
+export class DkPage extends LitElement {
   static styles = css`
     :host {
       display: block;
@@ -110,4 +110,4 @@ export class SlidePage extends LitElement {
   }
 }
 
-customElements.define("dk-page", SlidePage);
+customElements.define("dk-page", DkPage);

@@ -151,7 +151,7 @@ export const styles = css`
       }
     }
 
-    dk-sandwich {
+    dk-furniture {
       & > [slot="header"] {
         color: var(--muted-foreground);
         font-size: var(--font-size-xsm);

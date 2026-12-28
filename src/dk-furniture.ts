@@ -1,7 +1,7 @@
 import { LitElement, css, html } from "lit";
 
 /** A body that fills the whole space, with a header and footer laid over it. */
-export class SlideSandwich extends LitElement {
+export class DkFurniture extends LitElement {
   static styles = css`
     :host {
       display: grid;
@@ -37,4 +37,4 @@ export class SlideSandwich extends LitElement {
   }
 }
 
-customElements.define("dk-sandwich", SlideSandwich);
+customElements.define("dk-furniture", DkFurniture);

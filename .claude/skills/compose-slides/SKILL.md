@@ -1,6 +1,6 @@
 ---
 name: compose-slides
-description: Write or edit slide decks in this repo using its dk- HTML tags (dk-deck, dk-page, dk-stack, dk-columns, dk-grid, dk-sandwich and so on). Use when asked to make a deck, add, lay out or restyle a slide, or turn notes or an outline into slides.
+description: Write or edit slide decks in this repo using its dk- HTML tags (dk-deck, dk-page, dk-stack, dk-columns, dk-grid, dk-furniture and so on). Use when asked to make a deck, add, lay out or restyle a slide, or turn notes or an outline into slides.
 ---
 
 # Compose slides
@@ -50,8 +50,8 @@ A deck is one hand-written HTML file. Each `<dk-page>` is a 1920×1080 slide tha
 | `dk-stack` | Vertical stack, centered vertically. Top-align with `style="justify-content: start"`. |
 | `dk-columns` | Every child is an equal column. For ⅓ + ⅔, put `style="grid-column: span 2"` on the wide child. |
 | `dk-grid` | 12 columns × 6 rows. Place children with `style="grid-area: row-start / col-start / row-end / col-end"`. |
-| `dk-sandwich` | Header and footer (`slot="header"`, `slot="footer"`) laid over a body that fills the slide. Pads the header and footer, not the body. |
-| `dk-nav` | A row with `slot="start"`, `slot="center"` and `slot="end"`. Use it as a sandwich header or footer. |
+| `dk-furniture` | Header and footer (`slot="header"`, `slot="footer"`) laid over a body that fills the slide. Pads the header and footer, not the body. |
+| `dk-nav` | A row with `slot="start"`, `slot="center"` and `slot="end"`. Use it as a `dk-furniture` header or footer. |
 | `dk-page-n` | The current slide number. |
 | `dk-cover-image` | Wraps an `img`, `picture` or `video` and crops it to fill its box. |
 | `dk-speaker-notes` | Hidden notes. Put it directly inside `dk-page`. |
@@ -68,7 +68,7 @@ Use plain HTML elements. They are already styled:
 - `h3`, `h4`: bold, body size (40px).
 - `p`, lists, and everything else: body size (40px).
 - `small`: small (28px) and muted. `pre` is small too.
-- Sandwich headers and footers: extra small (20px).
+- `dk-furniture` headers and footers: extra small (20px).
 
 To make an element look different from its tag, use a class: `heading`, `body`, `sm`, `xsm`, `sans` (the default), `serif`, `center`, `right`. `sm` and `xsm` only set the size, so they combine: `class="heading sm"`. `serif`, `sans`, `center` and `right` also work on a container such as `dk-stack`, but not on `dk-page` itself.
 
@@ -149,7 +149,7 @@ Header, footer and a half-bleed image. Only the text side gets a `dk-pad`. Heade
 
 ```html
 <dk-page id="half-bleed">
-  <dk-sandwich>
+  <dk-furniture>
     <dk-nav slot="header">
       <div slot="start">Section title</div>
       <dk-page-n slot="end" style="color: hsl(0 0% 100%)"></dk-page-n>
@@ -165,7 +165,7 @@ Header, footer and a half-bleed image. Only the text side gets a `dk-pad`. Heade
         <img src="./hills.svg" alt="Purple hills at dusk">
       </dk-cover-image>
     </dk-columns>
-  </dk-sandwich>
+  </dk-furniture>
 </dk-page>
 ```
 

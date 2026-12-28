@@ -2,7 +2,7 @@ import { createContext, provide } from "@lit/context";
 import { LitElement, css, html } from "lit";
 import { property } from "lit/decorators.js";
 import { formatRoute, navigateByKey, parseRoute } from "./route.ts";
-import type { SlidePage } from "./slide-page.ts";
+import type { DkPage } from "./dk-page.ts";
 
 const INTERACTIVE =
   "a[href], button, input, select, textarea, summary, audio, video, [contenteditable]";
@@ -21,7 +21,7 @@ export const deckContext = createContext<DeckState>(Symbol("dk-deck"));
  *
  * Press "o" for an overview: every page in a row that scrolls sideways.
  */
-export class SlideDeck extends LitElement {
+export class DkDeck extends LitElement {
   static styles = css`
     :host {
       display: block;
@@ -101,8 +101,8 @@ export class SlideDeck extends LitElement {
     return html`<slot @slotchange=${this.#sync}></slot>`;
   }
 
-  get pages(): SlidePage[] {
-    return [...this.querySelectorAll<SlidePage>(":scope > dk-page")];
+  get pages(): DkPage[] {
+    return [...this.querySelectorAll<DkPage>(":scope > dk-page")];
   }
 
   // Runs on connect, and when the hash or the pages change.
@@ -164,4 +164,4 @@ export class SlideDeck extends LitElement {
   };
 }
 
-customElements.define("dk-deck", SlideDeck);
+customElements.define("dk-deck", DkDeck);

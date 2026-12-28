@@ -1,7 +1,7 @@
 import { LitElement, css, html } from "lit";
 
 /** A row with start, center and end slots. The center is always centered. */
-export class SlideNav extends LitElement {
+export class DkNav extends LitElement {
   static styles = css`
     :host {
       display: grid;
@@ -33,4 +33,4 @@ export class SlideNav extends LitElement {
   }
 }
 
-customElements.define("dk-nav", SlideNav);
+customElements.define("dk-nav", DkNav);
