@@ -75,6 +75,8 @@ Use plain HTML elements. They are already styled:
 
 To make an element look different from its tag, use a class: `heading`, `body`, `sm`, `xsm`, `sans` (the default), `serif`, `center`, `right`. `sm` and `xsm` only set the size, so they combine: `class="heading sm"`. `serif`, `sans`, `center` and `right` also work on a container such as `dk-vstack`, or on `dk-page` for the whole slide.
 
+To round corners, use `rounded-sm` (8px), `rounded` (16px), `rounded-lg` (32px) or `rounded-xl` (64px) on any box. They also clip what's inside to the corners.
+
 ## Fit
 
 Anything that doesn't fit is cut off or overlaps, with no warning. The space inside `dk-pad` is 1728×888.

@@ -78,6 +78,12 @@ export const styles = css`
       --gap-lg: calc(var(--unit) * 20);
       --list-indent: calc(var(--unit) * 12);
 
+      /* Each step doubles. */
+      --radius-sm: calc(var(--unit) * 2);
+      --radius: calc(var(--unit) * 4);
+      --radius-lg: calc(var(--unit) * 8);
+      --radius-xl: calc(var(--unit) * 16);
+
       /* Elements */
 
       ::selection {
@@ -229,6 +235,26 @@ export const styles = css`
       .pad {
         box-sizing: border-box;
         padding: var(--slide-padding);
+      }
+
+      .rounded-sm {
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+      }
+
+      .rounded {
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+
+      .rounded-lg {
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+      }
+
+      .rounded-xl {
+        border-radius: var(--radius-xl);
+        overflow: hidden;
       }
 
       .center {
